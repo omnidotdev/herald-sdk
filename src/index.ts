@@ -72,6 +72,12 @@ export const createHerald = ({
 			/** Probe a pending tracking subdomain and activate it if reachable. */
 			verifyTrackingSubdomain: (id: string) =>
 				client.verifyTrackingSubdomain({ id }),
+			/**
+			 * Check a domain's return-path records (MX and SPF on
+			 * `herald-bounces.<domain>`) and activate it once published, so bounces
+			 * reported after delivery come back to Herald.
+			 */
+			verifyReturnPath: (id: string) => client.verifyReturnPath({ id }),
 			/** Clear a branded tracking subdomain, reverting to the shared host. */
 			clearTrackingSubdomain: (id: string) =>
 				client.clearTrackingSubdomain({ id }),

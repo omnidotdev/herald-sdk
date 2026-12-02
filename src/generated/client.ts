@@ -45,6 +45,7 @@ export const ListDomainsDocument = graphql(`
         dkimPublicKey
         verified
         trackingSubdomain
+        returnPathActive
       }
     }
   }
@@ -91,6 +92,16 @@ export const VerifyTrackingSubdomainDocument = graphql(`
   }
 `);
 
+export const VerifyReturnPathDocument = graphql(`
+  mutation VerifyReturnPath($id: UUID!) {
+    verifyReturnPath(id: $id) {
+      domainId
+      host
+      active
+    }
+  }
+`);
+
 export const ClearTrackingSubdomainDocument = graphql(`
   mutation ClearTrackingSubdomain($id: UUID!) {
     clearTrackingSubdomain(id: $id) {
@@ -128,6 +139,15 @@ export const SendEmailBatchDocument = graphql(`
 export const ResendEmailDocument = graphql(`
   mutation ResendEmail($id: UUID!) {
     resendMessage(id: $id) {
+      messageId
+      status
+    }
+  }
+`);
+
+export const CancelScheduledEmailDocument = graphql(`
+  mutation CancelScheduledEmail($id: UUID!) {
+    cancelScheduledEmail(id: $id) {
       messageId
       status
     }
@@ -252,6 +272,8 @@ export type SetTrackingSubdomainResult = ResultOf<typeof SetTrackingSubdomainDoc
 export type SetTrackingSubdomainVariables = VariablesOf<typeof SetTrackingSubdomainDocument>;
 export type VerifyTrackingSubdomainResult = ResultOf<typeof VerifyTrackingSubdomainDocument>;
 export type VerifyTrackingSubdomainVariables = VariablesOf<typeof VerifyTrackingSubdomainDocument>;
+export type VerifyReturnPathResult = ResultOf<typeof VerifyReturnPathDocument>;
+export type VerifyReturnPathVariables = VariablesOf<typeof VerifyReturnPathDocument>;
 export type ClearTrackingSubdomainResult = ResultOf<typeof ClearTrackingSubdomainDocument>;
 export type ClearTrackingSubdomainVariables = VariablesOf<typeof ClearTrackingSubdomainDocument>;
 export type SendEmailResult = ResultOf<typeof SendEmailDocument>;
@@ -260,6 +282,8 @@ export type SendEmailBatchResult = ResultOf<typeof SendEmailBatchDocument>;
 export type SendEmailBatchVariables = VariablesOf<typeof SendEmailBatchDocument>;
 export type ResendEmailResult = ResultOf<typeof ResendEmailDocument>;
 export type ResendEmailVariables = VariablesOf<typeof ResendEmailDocument>;
+export type CancelScheduledEmailResult = ResultOf<typeof CancelScheduledEmailDocument>;
+export type CancelScheduledEmailVariables = VariablesOf<typeof CancelScheduledEmailDocument>;
 export type ListMessagesResult = ResultOf<typeof ListMessagesDocument>;
 export type ListMessagesVariables = VariablesOf<typeof ListMessagesDocument>;
 export type GetMessageResult = ResultOf<typeof GetMessageDocument>;
@@ -287,10 +311,12 @@ export const createClient = (url: string, options?: ConstructorParameters<typeof
     verifyDomain: (variables: VerifyDomainVariables) => gql.request(VerifyDomainDocument, variables),
     setTrackingSubdomain: (variables: SetTrackingSubdomainVariables) => gql.request(SetTrackingSubdomainDocument, variables),
     verifyTrackingSubdomain: (variables: VerifyTrackingSubdomainVariables) => gql.request(VerifyTrackingSubdomainDocument, variables),
+    verifyReturnPath: (variables: VerifyReturnPathVariables) => gql.request(VerifyReturnPathDocument, variables),
     clearTrackingSubdomain: (variables: ClearTrackingSubdomainVariables) => gql.request(ClearTrackingSubdomainDocument, variables),
     sendEmail: (variables: SendEmailVariables) => gql.request(SendEmailDocument, variables),
     sendEmailBatch: (variables: SendEmailBatchVariables) => gql.request(SendEmailBatchDocument, variables),
     resendEmail: (variables: ResendEmailVariables) => gql.request(ResendEmailDocument, variables),
+    cancelScheduledEmail: (variables: CancelScheduledEmailVariables) => gql.request(CancelScheduledEmailDocument, variables),
     listMessages: (variables: ListMessagesVariables) => gql.request(ListMessagesDocument, variables),
     getMessage: (variables: GetMessageVariables) => gql.request(GetMessageDocument, variables),
     listSuppressions: (variables: ListSuppressionsVariables) => gql.request(ListSuppressionsDocument, variables),
